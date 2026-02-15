@@ -1,0 +1,35 @@
+semantic_mapper:
+  ros__parameters:
+
+    # ── Camera ─────────────────────────────────────────────────────────────
+    # RealSense D435 color image topic (namespaced by Clearpath robot serial)
+    camera_topic: /cpr_a200_0000/sensors/camera_0/color/image_raw
+
+    # ── TF frames ──────────────────────────────────────────────────────────
+    base_frame: cpr_a200_0000/base_link
+    map_frame:  map
+
+    # ── Keyframe trigger thresholds ────────────────────────────────────────
+    # New keyframe when robot has moved > distance_threshold metres
+    distance_threshold: 0.5
+    # OR rotated > angle_threshold radians (~30 deg)
+    angle_threshold: 0.524
+
+    # ── CLIP similarity filter ─────────────────────────────────────────────
+    # Skip keyframe if CLIP cosine similarity to the previous keyframe image
+    # exceeds this value (avoids redundant near-identical captures)
+    similarity_threshold: 0.85
+
+    # ── Storage ────────────────────────────────────────────────────────────
+    db_path:    /home/het/vla_projects/project_15feb/semslam_ws/data/semantic_map.db
+    images_dir: /home/het/vla_projects/project_15feb/semslam_ws/data/keyframes
+
+    # ── VLM device ─────────────────────────────────────────────────────────
+    # 'cpu'  — safe when Gazebo is running (takes ~2 GB VRAM for rendering).
+    #          Moondream2 on CPU uses ~1.7 GB RAM; inference ~5-10 s/keyframe.
+    # 'cuda' — only if Gazebo is NOT running, or you have a larger GPU (>6 GB).
+    # 'auto' — auto-detects free VRAM at startup (needs 1.8 GB free to use GPU).
+    vlm_device: cpu
+
+    # ── Clock ──────────────────────────────────────────────────────────────
+    use_sim_time: true

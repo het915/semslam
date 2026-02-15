@@ -1,0 +1,25 @@
+# ROS2 colcon build artefacts
+build/
+install/
+log/
+
+# Runtime data — DB, FAISS indices, and captured keyframe images
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+
+# Upstream Clearpath packages (clone separately from their GitHub repos)
+src/clearpath_common/
+src/clearpath_config/
+src/clearpath_nav2_demos/
+src/clearpath_simulator/
+
+# Editor / OS
+.vscode/
+*.swp
+.DS_Store
